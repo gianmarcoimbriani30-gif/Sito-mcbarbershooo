@@ -156,6 +156,8 @@
       // landing the flip (continuing the same direction)
       tl.set("#s10-rig", { scale: 0.86, y: -40, x: 0, rotationY: 0 }, 0);
       tl.fromTo("#s10-flip", { rotationY: 180 }, { rotationY: 0, duration: 0.95, ease: "expo.out" }, 0);
+      // the card overlay only shows once the screen faces us (no mirrored card on the back)
+      tl.fromTo("#s10-ov", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 0.14);
       tl.to("#s10-rig", { scale: 0.92, y: 0, rotationY: 4, duration: 2.4, ease: "sine.inOut" }, 0.8);
 
       SOS.titleIn(tl, S, "#s10-l1 .w", 0.05, "mask", { stagger: 0.09 });

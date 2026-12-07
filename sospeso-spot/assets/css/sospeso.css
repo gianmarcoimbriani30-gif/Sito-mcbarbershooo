@@ -1,6 +1,6 @@
 /* Sospeso — shared look for every scene.
-   Palette sampled from the original spot; fonts are the HyperFrames bundled
-   League Gothic (titles) and Outfit (UI / end card). */
+   Palette sampled from the original spot; fonts League Gothic (titles) and
+   Outfit (UI / end card) ship with the project so every render matches. */
 :root {
   --petrol-950: #051112;
   --petrol-900: #082322;
@@ -16,8 +16,8 @@
   --cream: #f3ede3;
   --cream-ui: #f6f0e7;
   --ink: #23261f;
-  --font-title: "League Gothic", "Oswald", sans-serif;
-  --font-ui: "Outfit", "Inter", sans-serif;
+  --font-title: "Sospeso Title", "League Gothic", sans-serif;
+  --font-ui: "Sospeso UI", "Outfit", sans-serif;
 }
 
 /* ---------- stage & camera ---------- */
