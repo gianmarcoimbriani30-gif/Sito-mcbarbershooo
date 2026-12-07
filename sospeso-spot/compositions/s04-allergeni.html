@@ -1,0 +1,217 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #s04-title { top: 296px; }
+    #s04-sub { top: 546px; }
+    #s04-cloud {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-style: preserve-3d;
+    }
+    #s04-cloud .chip {
+      position: absolute;
+    }
+    .s04-sel {
+      height: 47px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 1.5px solid #e4ddd2;
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 18px;
+      color: #23261f;
+      white-space: nowrap;
+      box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    }
+    .s04-sel .ic {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 2px solid #5b5f5a;
+    }
+    .s04-sel .x {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #ffffff;
+      opacity: 0;
+    }
+    .s04-sel .x::before,
+    .s04-sel .x::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 4px;
+      width: 3px;
+      height: 11px;
+      border-radius: 2px;
+      background: #bf4029;
+      transform: rotate(45deg);
+    }
+    .s04-sel .x::after { transform: rotate(-45deg); }
+    .s04-sel span {
+      position: absolute;
+      left: 42px;
+      top: 11px;
+    }
+    #s04-uova { left: 338px; top: 603px; width: 102px; }
+    #s04-latte { left: 55px; top: 723px; width: 183px; }
+    .s04-prod {
+      position: absolute;
+      border-radius: 20px;
+      background-repeat: no-repeat;
+      background-size: 500px 1132px;
+      box-shadow: 0 36px 70px rgba(0, 0, 0, 0.45);
+    }
+    .s04-prod .no {
+      position: absolute;
+      right: -18px;
+      top: -18px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #bf4029;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+    }
+    .s04-prod .no::before,
+    .s04-prod .no::after {
+      content: "";
+      position: absolute;
+      left: 26px;
+      top: 14px;
+      width: 6px;
+      height: 30px;
+      border-radius: 3px;
+      background: #fff;
+      transform: rotate(45deg);
+    }
+    .s04-prod .no::after { transform: rotate(-45deg); }
+    #s04-p1 { left: 70px; top: 1120px; width: 211px; height: 298px; background-image: url("assets/screens/search-corn.jpg"); background-position: -32px -462px; }
+    #s04-p2 { left: 800px; top: 1180px; width: 220px; height: 230px; background-image: url("assets/screens/caffe-sospeso.jpg"); background-position: -255px -835px; }
+    #s04-panel {
+      left: 18px;
+      top: 452px;
+      width: 466px;
+      height: 452px;
+      border-radius: 28px;
+      box-shadow: 0 0 0 3px rgba(140, 205, 202, 0.9), 0 0 40px rgba(140, 205, 202, 0.55);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1080" data-height="1920">
+    <div class="stage" id="s04-stage">
+      <div class="rig" id="s04-rig">
+        <div class="flipper" id="s04-flip">
+          <div class="phone-face">
+            <div class="screen">
+              <img src="assets/screens/allergeni.jpg" alt="Menù con filtro allergeni" />
+              <div class="glare" id="s04-glare"></div>
+            </div>
+          </div>
+          <div class="phone-back">
+            <div class="cam-bump"><i></i><i></i><i></i></div>
+            <img class="back-logo" src="assets/brand/sospeso-logo.png" alt="" />
+          </div>
+          <div class="ov" id="s04-ov">
+            <div id="s04-panel"></div>
+            <div class="s04-sel" id="s04-latte"><i class="ic"></i><i class="x"></i><span>Latte e lattosio</span></div>
+            <div class="s04-sel" id="s04-uova"><i class="ic"></i><i class="x"></i><span>Uova</span></div>
+            <div class="tap" id="s04-tap1" style="left: 389px; top: 626px"><div class="ring"></div></div>
+            <div class="tap" id="s04-tap2" style="left: 146px; top: 746px"><div class="ring"></div></div>
+          </div>
+        </div>
+        <!-- the allergen list from the app, spread around the phone in depth -->
+        <div id="s04-cloud">
+          <div class="chip" id="s04-a1" style="left: 150px; top: 860px"><i class="dot"></i>Glutine</div>
+          <div class="chip" id="s04-a2" style="left: 940px; top: 900px"><i class="dot"></i>Crostacei</div>
+          <div class="chip" id="s04-a3" style="left: 120px; top: 1070px"><i class="dot"></i>Pesce</div>
+          <div class="chip" id="s04-a4" style="left: 930px; top: 1090px"><i class="dot"></i>Arachidi</div>
+          <div class="chip" id="s04-a5" style="left: 175px; top: 1270px"><i class="dot"></i>Soia</div>
+          <div class="chip" id="s04-a6" style="left: 900px; top: 1290px"><i class="dot"></i>Frutta a guscio</div>
+          <div class="chip" id="s04-a7" style="left: 110px; top: 1460px"><i class="dot"></i>Sedano</div>
+          <div class="chip" id="s04-a8" style="left: 960px; top: 1480px"><i class="dot"></i>Senape</div>
+          <div class="chip" id="s04-a9" style="left: 170px; top: 1650px"><i class="dot"></i>Sesamo</div>
+          <div class="chip" id="s04-a10" style="left: 910px; top: 1660px"><i class="dot"></i>Solfiti</div>
+          <div class="chip" id="s04-a11" style="left: 130px; top: 1820px"><i class="dot"></i>Lupini</div>
+          <div class="chip" id="s04-a12" style="left: 950px; top: 1830px"><i class="dot"></i>Molluschi</div>
+        </div>
+        <div class="s04-prod" id="s04-p1"><i class="no"></i></div>
+        <div class="s04-prod" id="s04-p2"><i class="no"></i></div>
+      </div>
+    </div>
+    <h1 class="title" id="s04-title">
+      <span class="line" id="s04-l1"><span class="w">Evita</span></span>
+      <span class="line aqua" id="s04-l2"><span class="w">gli</span> <span class="w">allergeni.</span></span>
+    </h1>
+    <p class="sub" id="s04-sub"><span class="w">Il</span> <span class="w">menù</span> <span class="w">nasconde</span> <span class="w">i</span> <span class="w">prodotti</span><br /><span class="w">che</span> <span class="w">li</span> <span class="w">contengono.</span></p>
+  </div>
+  <script>
+    (function () {
+      var S = document.querySelector('[data-composition-id="s04"]');
+      var B = SOS.BEAT;
+      var tl = gsap.timeline({ paused: true });
+
+      // landing the flip: the phone turns from its back to the allergen filter
+      tl.set("#s04-rig", { scale: 0.86, y: -40, x: 0, rotationY: 0 }, 0);
+      tl.fromTo("#s04-flip", { rotationY: -180 }, { rotationY: 0, duration: 0.95, ease: "expo.out" }, 0);
+
+      SOS.titleIn(tl, S, "#s04-l1 .w", 0.05, "blur");
+      SOS.titleIn(tl, S, "#s04-l2 .w", 0.3, "blur", { stagger: 0.09 });
+      SOS.subIn(tl, S, "#s04-sub .w", 2 * B + 0.1);
+
+      // allergen labels appear one by one, each on its own depth plane
+      var chips = S.querySelectorAll("#s04-cloud .chip");
+      chips.forEach(function (c, i) {
+        var z = [140, -80, 220, 40, -140, 170, -40, 200, 90, -110, 150, -20][i];
+        var ry = i % 2 ? -18 : 18;
+        tl.fromTo(c, { opacity: 0, z: z - 320, scale: 0.6, rotationY: ry * 2, xPercent: -50, yPercent: -50 },
+          { opacity: 1, z: z, scale: 1, rotationY: ry, xPercent: -50, yPercent: -50, duration: 0.8, ease: "expo.out" }, 0.45 + i * 0.07);
+        tl.to(c, { y: (i % 2 ? -1 : 1) * 26, duration: 2.6, ease: "sine.inOut" }, 1.0);
+      });
+
+      // camera eases toward the allergen panel while the filter is set
+      tl.to("#s04-rig", { scale: 0.94, y: -70, rotationY: -5, duration: 1.4, ease: "power2.inOut" }, 0.9);
+      tl.fromTo("#s04-panel", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.0);
+      tl.to("#s04-panel", { opacity: 0, duration: 0.5, ease: "power2.in" }, 2.1);
+
+      // tap Uova, then Latte e lattosio — each turns red and lifts off the panel
+      function select(chip, tap, t, dx, dy) {
+        SOS.tap(tl, S, tap, t, chip);
+        tl.to(chip + " .ic", { opacity: 0, duration: 0.1 }, t + 0.26);
+        tl.to(chip + " .x", { opacity: 1, duration: 0.12 }, t + 0.26);
+        tl.to(chip, { backgroundColor: "#bf4029", borderColor: "#bf4029", color: "#ffffff", duration: 0.16, ease: "none" }, t + 0.24);
+        tl.to(chip, { z: 170, scale: 1.75, x: dx, y: dy, boxShadow: "0 26px 50px rgba(0,0,0,0.42)", duration: 0.8, ease: "expo.out" }, t + 0.45);
+      }
+      select("#s04-uova", "#s04-tap1", 1.18, -90, -560);
+      select("#s04-latte", "#s04-tap2", 1.62, 110, -600);
+
+      tl.to(chips, { opacity: 0.35, duration: 0.5, ease: "power2.out" }, 2.05);
+      // products that contain them step forward… and are hidden
+      tl.fromTo("#s04-p1", { opacity: 0, z: -200, rotationY: 30, scale: 0.8 }, { opacity: 1, z: 260, rotationY: 14, scale: 1, duration: 0.6, ease: "expo.out" }, 2.15);
+      tl.fromTo("#s04-p2", { opacity: 0, z: -200, rotationY: -30, scale: 0.8 }, { opacity: 1, z: 260, rotationY: -14, scale: 1, duration: 0.6, ease: "expo.out" }, 2.25);
+      tl.fromTo(S.querySelectorAll(".s04-prod .no"), { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.7)", stagger: 0.1 }, 2.6);
+      tl.to("#s04-p1", { rotationY: 90, opacity: 0, filter: "blur(8px)", x: -60, duration: 0.42, ease: "power3.in" }, 2.95);
+      tl.to("#s04-p2", { rotationY: -90, opacity: 0, filter: "blur(8px)", x: 60, duration: 0.42, ease: "power3.in" }, 3.02);
+      SOS.glare(tl, S, "#s04-glare", 0.7, 1.1);
+
+      // exit: a controlled whip pan to the left
+      tl.to(["#s04-title", "#s04-sub"], { x: -700, opacity: 0, filter: "blur(12px)", duration: 0.36, ease: "power3.in" }, 3.4);
+      tl.to("#s04-rig", { x: -1300, rotationY: 22, duration: 0.37, ease: "power3.in" }, 3.4);
+      tl.to("#s04-stage", { filter: "blur(14px)", duration: 0.37, ease: "power3.in" }, 3.4);
+
+      window.__timelines["s04"] = tl;
+    })();
+  </script>
+</template>

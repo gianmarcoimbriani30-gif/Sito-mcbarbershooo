@@ -1,0 +1,205 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #s01-world {
+      position: absolute;
+      inset: 0;
+      transform-origin: 540px 1100px;
+    }
+    #s01-pool {
+      position: absolute;
+      left: 90px;
+      top: 1180px;
+      width: 900px;
+      height: 620px;
+      background: radial-gradient(50% 50% at 50% 50%, rgba(255, 196, 132, 0.34) 0%, rgba(255, 170, 110, 0.12) 45%, rgba(255, 170, 110, 0) 100%);
+      mix-blend-mode: screen;
+    }
+    #s01-beam {
+      position: absolute;
+      left: 240px;
+      top: 0;
+      width: 600px;
+      height: 1500px;
+      background: linear-gradient(180deg, rgba(255, 214, 170, 0.1) 0%, rgba(255, 214, 170, 0.04) 60%, rgba(255, 214, 170, 0) 100%);
+      clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+      mix-blend-mode: screen;
+    }
+    .s01-hang {
+      position: absolute;
+      top: 0;
+      width: 120px;
+      margin-left: -60px;
+      transform-origin: 60px 0px;
+    }
+    .s01-hang .str {
+      position: absolute;
+      left: 59px;
+      top: 0;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(244, 238, 229, 0.05), rgba(244, 238, 229, 0.55));
+      transform-origin: 50% 0;
+    }
+    .s01-hang .gl {
+      position: absolute;
+      left: 0;
+      width: 120px;
+      text-align: center;
+      font-family: var(--font-ui);
+      font-weight: 800;
+      font-size: 104px;
+      line-height: 1;
+      color: var(--warm-white);
+      text-shadow: 0 18px 30px rgba(0, 0, 0, 0.45);
+    }
+    .s01-hang .gl.cup {
+      background: url("assets/photo/caffe-tazza.png") center / cover no-repeat;
+      left: 14px;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.45);
+    }
+    #s01-title { top: 296px; }
+    #s01-uline {
+      position: absolute;
+      left: 318px;
+      top: 526px;
+      width: 444px;
+      height: 10px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, rgba(242, 149, 126, 0) 0%, var(--coral) 18%, var(--coral) 82%, rgba(242, 149, 126, 0) 100%);
+      transform-origin: 0 50%;
+      box-shadow: 0 0 24px rgba(242, 149, 126, 0.55);
+    }
+    #s01-off {
+      position: absolute;
+      inset: 0;
+      border-radius: 66px;
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 35%),
+        radial-gradient(120% 60% at 50% 100%, #1a1410 0%, #050505 70%);
+    }
+    #s01-flash {
+      position: absolute;
+      inset: 0;
+      border-radius: 66px;
+      background: radial-gradient(70% 50% at 50% 40%, rgba(255, 255, 255, 0.95), rgba(255, 245, 230, 0.6));
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1080" data-height="1920">
+    <div id="s01-world">
+      <div id="s01-beam"></div>
+      <div id="s01-pool"></div>
+
+      <!-- "sospeso" hanging on threads, the two o's are espresso cups -->
+      <div class="s01-hang" id="s01-h1" style="left: 180px"><div class="str" style="height: 568px"></div><div class="gl" style="top: 556px">s</div></div>
+      <div class="s01-hang" id="s01-h2" style="left: 290px"><div class="str" style="height: 604px"></div><div class="gl cup" style="top: 600px"></div></div>
+      <div class="s01-hang" id="s01-h3" style="left: 398px"><div class="str" style="height: 540px"></div><div class="gl" style="top: 528px">s</div></div>
+      <div class="s01-hang" id="s01-h4" style="left: 500px"><div class="str" style="height: 590px"></div><div class="gl" style="top: 578px">p</div></div>
+      <div class="s01-hang" id="s01-h5" style="left: 600px"><div class="str" style="height: 552px"></div><div class="gl" style="top: 540px">e</div></div>
+      <div class="s01-hang" id="s01-h6" style="left: 700px"><div class="str" style="height: 596px"></div><div class="gl" style="top: 584px">s</div></div>
+      <div class="s01-hang" id="s01-h7" style="left: 815px"><div class="str" style="height: 566px"></div><div class="gl cup" style="top: 562px"></div></div>
+
+      <div class="stage" id="s01-stage">
+        <div class="rig" id="s01-rig">
+          <div class="flipper" id="s01-flip">
+            <div class="phone-face">
+              <div class="screen">
+                <img src="assets/screens/home.jpg" alt="Home dell'app Sospeso" />
+                <div id="s01-flash"></div>
+                <div id="s01-off"></div>
+                <div class="glare" id="s01-glare"></div>
+              </div>
+            </div>
+            <div class="phone-back">
+              <div class="cam-bump"><i></i><i></i><i></i></div>
+              <img class="back-logo" src="assets/brand/sospeso-logo.png" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="title" id="s01-title">
+        <span class="line mask"><span class="w">La</span> <span class="w">tua</span> <span class="w">pausa</span></span>
+        <span class="line coral" id="s01-l2">Comincia qui.</span>
+      </h1>
+      <div id="s01-uline"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var S = document.querySelector('[data-composition-id="s01"]');
+      var B = SOS.BEAT;
+      var tl = gsap.timeline({ paused: true });
+
+      // camera: a slow, steady push through the whole opening
+      tl.fromTo("#s01-world", { scale: 1.07, y: 30 }, { scale: 1, y: 0, duration: 4.7, ease: "power1.out" }, 0);
+
+      // title, first line rises out of its mask
+      // frame 0 is the thumbnail: the first line is already rising when the film starts
+      tl.fromTo(S.querySelectorAll("#s01-title .line.mask .w"), { yPercent: 62, rotation: 3 },
+        { yPercent: 0, rotation: 0, duration: 0.8, ease: "expo.out", stagger: 0.08 }, 0);
+      tl.set("#s01-l2", { opacity: 0 }, 0);
+      tl.set("#s01-uline", { scaleX: 0, opacity: 1 }, 0);
+
+      // the letters hang and sway like pendulums (finite, deterministic)
+      var hangs = S.querySelectorAll(".s01-hang");
+      hangs.forEach(function (h, i) {
+        var amp = 2.6 + (i % 3) * 0.9;
+        var per = 0.62 + (i % 4) * 0.07;
+        tl.fromTo(h, { rotation: (i % 2 ? amp : -amp) }, { rotation: (i % 2 ? -amp : amp), duration: per, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0);
+      });
+
+      // the phone waits in the dark, lying back under the lamp
+      tl.set("#s01-rig", { scale: 0.86, y: 600, rotationX: 58, rotationY: -12 }, 0);
+      tl.set("#s01-off", { opacity: 1 }, 0);
+
+      // beat 4 — the threads let go and "sospeso" falls into the phone
+      var drop = 4 * B;
+      S.querySelectorAll(".s01-hang .str").forEach(function (s, i) {
+        tl.to(s, { scaleY: 0, opacity: 0, duration: 0.28, ease: "power3.in" }, drop + i * 0.03);
+      });
+      hangs.forEach(function (h, i) {
+        var gl = h.querySelector(".gl");
+        tl.to(h, { rotation: 0, duration: 0.2, ease: "power2.out" }, drop + i * 0.03);
+        tl.to(gl, {
+          x: (540 - parseFloat(h.style.left)) * 0.82,
+          y: 1360 - parseFloat(gl.style.top),
+          rotation: (i % 2 ? 1 : -1) * (40 + i * 12),
+          scale: 0.32,
+          duration: 0.5,
+          ease: "power2.in",
+        }, drop + 0.06 + i * 0.035);
+        tl.to(gl, { opacity: 0, filter: "blur(4px)", duration: 0.1, ease: "none" }, drop + 0.47 + i * 0.035);
+      });
+
+      // beat 5 — the screen wakes, the phone rises into the light
+      var wake = 5 * B + 0.06;
+      tl.to("#s01-off", { opacity: 0, duration: 0.42, ease: "power2.out" }, wake);
+      tl.fromTo("#s01-flash", { opacity: 0 }, { opacity: 0.85, duration: 0.08, ease: "none" }, wake - 0.02);
+      tl.to("#s01-flash", { opacity: 0, duration: 0.6, ease: "power2.out" }, wake + 0.08);
+      tl.to("#s01-rig", { y: -40, rotationX: 0, rotationY: -6, duration: 1.1, ease: "expo.out" }, wake);
+      tl.to("#s01-pool", { opacity: 0.35, duration: 1.2, ease: "power2.out" }, wake);
+      tl.to("#s01-beam", { opacity: 0.3, duration: 1.2, ease: "power2.out" }, wake);
+
+      // beat 6 — COMINCIA QUI. closes its tracking and glows
+      SOS.titleIn(tl, S, "#s01-l2", 6 * B, "track", { d: 0.9 });
+      tl.to("#s01-uline", { scaleX: 1, duration: 0.6, ease: "expo.out" }, 6 * B + 0.42);
+
+      // the phone settles into its hero pose; a reflection crosses the glass
+      tl.to("#s01-rig", { rotationY: 4, duration: 2.0, ease: "sine.inOut" }, 2.7);
+      SOS.glare(tl, S, "#s01-glare", 3.05, 1.3);
+
+      // exit: words blur away upward, the phone stays for the next beat
+      SOS.titleOut(tl, S, "#s01-title .w, #s01-l2", 4.36);
+      tl.to("#s01-uline", { scaleX: 0, transformOrigin: "100% 50%", opacity: 0, duration: 0.25, ease: "power2.in" }, 4.36);
+
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>

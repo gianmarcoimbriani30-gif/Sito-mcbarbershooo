@@ -1,0 +1,248 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #s03-title { top: 296px; }
+    #s03-ring {
+      position: absolute;
+      left: 540px;
+      top: 1260px;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+    .s03-spoke {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+    .s03-card {
+      position: absolute;
+      left: -105px;
+      top: -150px;
+      width: 211px;
+      height: 298px;
+      border-radius: 22px;
+      background-repeat: no-repeat;
+      background-size: 500px 1132px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+    }
+    #s03-corn {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 500px;
+      height: 1132px;
+      opacity: 0;
+    }
+    #s03-cover {
+      left: 0;
+      top: 448px;
+      width: 500px;
+      height: 620px;
+      background: #f4efe7;
+      opacity: 0;
+    }
+    #s03-pill {
+      left: -92px;
+      top: 219px;
+      width: 703px;
+      height: 136px;
+      border-radius: 68px;
+      background: #ffffff;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.42), 0 6px 14px rgba(0, 0, 0, 0.15);
+      font-family: var(--font-ui);
+      font-weight: 500;
+      font-size: 66px;
+      color: #23261f;
+      white-space: nowrap;
+    }
+    #s03-pill svg {
+      position: absolute;
+      left: 50px;
+      top: 40px;
+      width: 56px;
+      height: 56px;
+    }
+    #s03-typed {
+      position: absolute;
+      left: 140px;
+      top: 26px;
+      height: 84px;
+      line-height: 84px;
+    }
+    #s03-typed span { opacity: 0; }
+    #s03-caret {
+      display: inline-block;
+      width: 4px;
+      height: 70px;
+      margin-left: 4px;
+      vertical-align: -10px;
+      background: #23261f;
+    }
+    .s03-res {
+      border-radius: 18px;
+      background-image: url("assets/screens/search-corn.jpg");
+      background-repeat: no-repeat;
+      background-size: 500px 1132px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
+    }
+    #s03-heart {
+      left: 186px;
+      top: 471px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+    #s03-heart svg { position: absolute; left: 10px; top: 11px; width: 28px; height: 26px; }
+    .s03-mini {
+      left: 202px;
+      top: 487px;
+      width: 18px;
+      height: 16px;
+      opacity: 0;
+    }
+    #s03-tap { left: 210px; top: 495px; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
+    <div class="stage" id="s03-stage">
+      <div class="rig" id="s03-rig">
+        <!-- a carousel of real menu cards orbiting the phone -->
+        <div id="s03-ring">
+          <div class="s03-spoke" id="s03-sp1">
+            <div class="s03-card" id="s03-c1" style="background-image: url('assets/screens/search-corn.jpg'); background-position: -32px -462px"></div>
+          </div>
+          <div class="s03-spoke" id="s03-sp2">
+            <div class="s03-card" id="s03-c2" style="background-image: url('assets/screens/caffe-sospeso.jpg'); background-position: -32px -835px; height: 230px; top: -115px"></div>
+          </div>
+          <div class="s03-spoke" id="s03-sp3">
+            <div class="s03-card" id="s03-c3" style="background-image: url('assets/screens/search-corn.jpg'); background-position: -262px -462px; width: 216px"></div>
+          </div>
+          <div class="s03-spoke" id="s03-sp4">
+            <div class="s03-card" id="s03-c4" style="background-image: url('assets/screens/caffe-sospeso.jpg'); background-position: -255px -835px; width: 220px; height: 230px; top: -115px"></div>
+          </div>
+          <div class="s03-spoke" id="s03-sp5">
+            <div class="s03-card" id="s03-c5" style="background-image: url('assets/screens/search-corn.jpg'); background-position: -32px -780px; height: 285px"></div>
+          </div>
+          <div class="s03-spoke" id="s03-sp6">
+            <div class="s03-card" id="s03-c6" style="background-image: url('assets/screens/home.jpg'); background-position: -32px -481px; width: 438px; height: 294px; left: -219px; top: -147px"></div>
+          </div>
+        </div>
+        <div class="flipper" id="s03-flip">
+          <div class="phone-face">
+            <div class="screen">
+              <img src="assets/screens/home.jpg" alt="Home" />
+              <img id="s03-corn" src="assets/screens/search-corn.jpg" alt="Risultati della ricerca: corn" />
+              <div class="glare" id="s03-glare"></div>
+            </div>
+          </div>
+          <div class="phone-back">
+            <div class="cam-bump"><i></i><i></i><i></i></div>
+            <img class="back-logo" src="assets/brand/sospeso-logo.png" alt="" />
+          </div>
+          <div class="ov" id="s03-ov">
+            <div id="s03-cover"></div>
+            <div class="s03-res lift" id="s03-r1" style="left: 32px; top: 462px; width: 211px; height: 298px; background-position: -32px -462px"></div>
+            <div class="s03-res lift" id="s03-r2" style="left: 262px; top: 462px; width: 216px; height: 298px; background-position: -262px -462px"></div>
+            <div class="s03-res lift" id="s03-r3" style="left: 32px; top: 780px; width: 211px; height: 285px; background-position: -32px -780px"></div>
+            <div id="s03-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#5d6461" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" /></svg>
+              <div id="s03-typed"><span>c</span><span>o</span><span>r</span><span>n</span><i id="s03-caret"></i></div>
+            </div>
+            <div id="s03-heart">
+              <svg viewBox="0 0 28 26"><path id="s03-heart-path" d="M14 24 C 6 18, 1.5 13, 1.5 8 C 1.5 4.2, 4.5 1.5, 8 1.5 C 10.6 1.5, 12.6 3, 14 5 C 15.4 3, 17.4 1.5, 20 1.5 C 23.5 1.5, 26.5 4.2, 26.5 8 C 26.5 13, 22 18, 14 24 Z" fill="none" stroke="#23261f" stroke-width="2.4" /></svg>
+            </div>
+            <svg class="s03-mini" viewBox="0 0 28 26"><path d="M14 24 C 6 18, 1.5 13, 1.5 8 C 1.5 4.2, 4.5 1.5, 8 1.5 C 10.6 1.5, 12.6 3, 14 5 C 15.4 3, 17.4 1.5, 20 1.5 C 23.5 1.5, 26.5 4.2, 26.5 8 C 26.5 13, 22 18, 14 24 Z" fill="#f2957e" /></svg>
+            <svg class="s03-mini" viewBox="0 0 28 26"><path d="M14 24 C 6 18, 1.5 13, 1.5 8 C 1.5 4.2, 4.5 1.5, 8 1.5 C 10.6 1.5, 12.6 3, 14 5 C 15.4 3, 17.4 1.5, 20 1.5 C 23.5 1.5, 26.5 4.2, 26.5 8 C 26.5 13, 22 18, 14 24 Z" fill="#8ccdca" /></svg>
+            <svg class="s03-mini" viewBox="0 0 28 26"><path d="M14 24 C 6 18, 1.5 13, 1.5 8 C 1.5 4.2, 4.5 1.5, 8 1.5 C 10.6 1.5, 12.6 3, 14 5 C 15.4 3, 17.4 1.5, 20 1.5 C 23.5 1.5, 26.5 4.2, 26.5 8 C 26.5 13, 22 18, 14 24 Z" fill="#f2957e" /></svg>
+            <svg class="s03-mini" viewBox="0 0 28 26"><path d="M14 24 C 6 18, 1.5 13, 1.5 8 C 1.5 4.2, 4.5 1.5, 8 1.5 C 10.6 1.5, 12.6 3, 14 5 C 15.4 3, 17.4 1.5, 20 1.5 C 23.5 1.5, 26.5 4.2, 26.5 8 C 26.5 13, 22 18, 14 24 Z" fill="#8ccdca" /></svg>
+            <svg class="s03-mini" viewBox="0 0 28 26"><path d="M14 24 C 6 18, 1.5 13, 1.5 8 C 1.5 4.2, 4.5 1.5, 8 1.5 C 10.6 1.5, 12.6 3, 14 5 C 15.4 3, 17.4 1.5, 20 1.5 C 23.5 1.5, 26.5 4.2, 26.5 8 C 26.5 13, 22 18, 14 24 Z" fill="#f2957e" /></svg>
+            <svg class="s03-mini" viewBox="0 0 28 26"><path d="M14 24 C 6 18, 1.5 13, 1.5 8 C 1.5 4.2, 4.5 1.5, 8 1.5 C 10.6 1.5, 12.6 3, 14 5 C 15.4 3, 17.4 1.5, 20 1.5 C 23.5 1.5, 26.5 4.2, 26.5 8 C 26.5 13, 22 18, 14 24 Z" fill="#8ccdca" /></svg>
+            <div class="tap" id="s03-tap"><div class="ring"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h1 class="title" id="s03-title">
+      <span class="line mask" id="s03-l1"><span class="w">Sfoglia.</span></span>
+      <span class="line aqua" id="s03-l2"><span class="w">Cerca.</span></span>
+      <span class="line coral" id="s03-l3"><span class="w">Salva.</span></span>
+    </h1>
+  </div>
+  <script>
+    (function () {
+      var S = document.querySelector('[data-composition-id="s03"]');
+      var B = SOS.BEAT;
+      var tl = gsap.timeline({ paused: true });
+
+      // arrival: pulled back out of the promo card (the other half of the zoom-through)
+      tl.fromTo("#s03-stage", { filter: "blur(14px)", opacity: 0 }, { filter: "blur(0px)", opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo("#s03-rig", { scale: 0.62, y: 120, rotationY: 0, rotationX: 10 },
+        { scale: 0.86, y: -40, rotationX: 0, duration: 0.9, ease: "expo.out" }, 0);
+
+      // SFOGLIA — the menu cards orbit the phone
+      SOS.titleIn(tl, S, "#s03-l1 .w", 0.08, "mask");
+      var cards = S.querySelectorAll(".s03-card");
+      S.querySelectorAll(".s03-spoke").forEach(function (sp, i) {
+        tl.set(sp, { rotationY: i * 60 }, 0);
+      });
+      cards.forEach(function (c, i) {
+        var yy = i % 2 ? 50 : -50;
+        tl.fromTo(c, { z: 0, opacity: 0, scale: 0.5, y: yy },
+          { z: 600, opacity: 1, scale: 1.3, y: yy, duration: 0.75, ease: "expo.out" }, 0.1 + i * 0.045);
+      });
+      tl.set("#s03-ring", { rotationX: -9 }, 0);
+      tl.fromTo("#s03-ring", { rotationY: 30 }, { rotationY: -150, duration: 2.0, ease: "power2.inOut" }, 0.05);
+      tl.to(cards, { z: 980, opacity: 0, duration: 0.4, ease: "power3.in", stagger: 0.02 }, 1.62);
+
+      // CERCA — the search field lifts and types "corn"
+      SOS.titleIn(tl, S, "#s03-l2 .w", 4 * B - 0.05, "slide", { from: 120 });
+      tl.fromTo("#s03-pill", { opacity: 0, scale: 0.72, y: 50, z: 0 }, { opacity: 1, scale: 1, y: 0, z: 70, duration: 0.5, ease: "expo.out" }, 1.78);
+      var chars = S.querySelectorAll("#s03-typed span");
+      chars.forEach(function (c, i) {
+        tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none" }, 2.0 + i * 0.12);
+      });
+      // caret blinks (stepped, finite)
+      tl.fromTo("#s03-caret", { opacity: 1 }, { opacity: 0, duration: 0.24, ease: "steps(1)", yoyo: true, repeat: 6 }, 1.85);
+      // results arrive card by card
+      tl.set("#s03-cover", { opacity: 1 }, 2.42);
+      tl.to("#s03-corn", { opacity: 1, duration: 0.18, ease: "none" }, 2.42);
+      S.querySelectorAll(".s03-res").forEach(function (r, i) {
+        tl.fromTo(r, { opacity: 0, y: 46, z: 60, scale: 0.92 }, { opacity: 1, y: 0, z: 0, scale: 1, duration: 0.5, ease: "expo.out" }, 2.5 + i * 0.08);
+      });
+      tl.set("#s03-cover", { opacity: 0 }, 3.0);
+      tl.set(".s03-res", { opacity: 0 }, 3.0);
+      tl.fromTo("#s03-heart", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 2.5);
+
+      // SALVA — tap the heart, it fills, a few hearts rise
+      SOS.titleIn(tl, S, "#s03-l3 .w", 6 * B - 0.02, "punch");
+      SOS.tap(tl, S, "#s03-tap", 2.78, "#s03-heart");
+      tl.to("#s03-heart-path", { fill: "#d2654d", stroke: "#d2654d", duration: 0.12, ease: "none" }, 3.0);
+      tl.fromTo("#s03-heart", { z: 0 }, { z: 40, duration: 0.3, ease: "power2.out" }, 2.98);
+      var minis = S.querySelectorAll(".s03-mini");
+      minis.forEach(function (m, i) {
+        var ang = -150 + i * 24;
+        var r = 90 + (i % 3) * 26;
+        tl.fromTo(m, { opacity: 0, x: 0, y: 0, scale: 0.4, z: 40 },
+          { opacity: 1, x: Math.cos(ang * Math.PI / 180) * r, y: Math.sin(ang * Math.PI / 180) * r, scale: 1.2, duration: 0.42, ease: "power3.out" }, 3.02 + i * 0.02);
+        tl.to(m, { opacity: 0, y: "-=30", duration: 0.25, ease: "power2.in" }, 3.32 + i * 0.02);
+      });
+      SOS.glare(tl, S, "#s03-glare", 2.35, 1.0);
+
+      // exit: the phone flips onto its back (the next scene lands the other half)
+      SOS.titleOut(tl, S, "#s03-title .w", 3.3);
+      tl.to("#s03-ov", { opacity: 0, duration: 0.12, ease: "none" }, 3.3);
+      tl.to("#s03-flip", { rotationY: 180, duration: 0.43, ease: "power2.in" }, 3.3);
+
+      window.__timelines["s03"] = tl;
+    })();
+  </script>
+</template>

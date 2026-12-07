@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #grain-tex {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background-image: url("assets/texture/grain.png");
+      background-size: 320px 320px;
+      mix-blend-mode: overlay;
+      opacity: 0.11;
+    }
+  </style>
+  <div id="root" data-composition-id="grain" data-width="1080" data-height="1920" data-layout-ignore>
+    <div id="grain-tex"></div>
+  </div>
+  <script>
+    (function () {
+      // film grain: the tile jumps to a new offset every 2 frames (stepped, deterministic)
+      var tl = gsap.timeline({ paused: true });
+      var steps = 675;
+      tl.fromTo("#grain-tex", { backgroundPosition: "0px 0px" },
+        { backgroundPosition: 131 * steps + "px " + 97 * steps + "px", duration: 45, ease: "steps(" + steps + ")" }, 0);
+      window.__timelines["grain"] = tl;
+    })();
+  </script>
+</template>

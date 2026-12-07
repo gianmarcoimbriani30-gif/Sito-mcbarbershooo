@@ -1,0 +1,113 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #s11-title { top: 296px; }
+    #s11-cloud {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-style: preserve-3d;
+    }
+    .s11-pill {
+      position: absolute;
+      left: 540px;
+      top: 1337px;
+      font-size: 34px;
+      height: 74px;
+      padding: 0 30px;
+      font-weight: 700;
+    }
+    .s11-pill.chip { color: var(--teal-app); }
+    .s11-pill.coral-fill { color: #ffffff; }
+    #s11-cream {
+      position: absolute;
+      inset: 0;
+      background: #f3ede3;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
+    <div class="stage" id="s11-stage">
+      <div class="rig" id="s11-rig">
+        <div class="flipper" id="s11-flip">
+          <div class="phone-face">
+            <div class="screen">
+              <img src="assets/screens/home.jpg" alt="Home dell'app Sospeso" />
+              <div class="glare" id="s11-glare"></div>
+            </div>
+          </div>
+          <div class="phone-back" id="s11-back">
+            <div class="cam-bump" id="s11-cam"><i></i><i></i><i></i></div>
+            <img class="back-logo" id="s11-blogo" src="assets/brand/sospeso-logo.png" alt="" />
+          </div>
+        </div>
+        <!-- every feature shown in the film, orbiting the phone -->
+        <div id="s11-cloud">
+          <div class="chip coral-fill s11-pill" id="s11-p1" data-x="230" data-y="860" data-z="150">Bar aperto</div>
+          <div class="chip aqua-fill s11-pill" id="s11-p2" data-x="850" data-y="900" data-z="70">Promo studenti</div>
+          <div class="chip s11-pill" id="s11-p3" data-x="120" data-y="1010" data-z="40">Menù</div>
+          <div class="chip coral-fill s11-pill" id="s11-p4" data-x="930" data-y="1060" data-z="200">Ricerca</div>
+          <div class="chip aqua-fill s11-pill" id="s11-p5" data-x="170" data-y="1160" data-z="120">Preferiti</div>
+          <div class="chip s11-pill" id="s11-p6" data-x="880" data-y="1210" data-z="90">Allergeni</div>
+          <div class="chip coral-fill s11-pill" id="s11-p7" data-x="170" data-y="1320" data-z="220">Componi il tuo</div>
+          <div class="chip aqua-fill s11-pill" id="s11-p8" data-x="900" data-y="1370" data-z="50">Caffè sospeso</div>
+          <div class="chip s11-pill" id="s11-p9" data-x="150" data-y="1480" data-z="100">Orario di ritiro</div>
+          <div class="chip coral-fill s11-pill" id="s11-p10" data-x="920" data-y="1520" data-z="160">Nota per il bar</div>
+          <div class="chip aqua-fill s11-pill" id="s11-p11" data-x="190" data-y="1630" data-z="30">Paghi al ritiro</div>
+          <div class="chip s11-pill" id="s11-p12" data-x="880" data-y="1680" data-z="180">Stato dell'ordine</div>
+          <div class="chip coral-fill s11-pill" id="s11-p13" data-x="220" data-y="1790" data-z="90">Notifiche</div>
+          <div class="chip aqua-fill s11-pill" id="s11-p14" data-x="820" data-y="1820" data-z="60">Codice di ritiro</div>
+          <div class="chip s11-pill" id="s11-p15" data-x="540" data-y="1900" data-z="140">Tessera fedeltà</div>
+        </div>
+      </div>
+    </div>
+    <h1 class="title" id="s11-title">
+      <span class="line" id="s11-l1"><span class="w">Tutto</span> <span class="w">il</span> <span class="w">bar,</span></span>
+      <span class="line aqua" id="s11-l2"><span class="w">in</span> <span class="w">un'app.</span></span>
+    </h1>
+    <div id="s11-cream"></div>
+  </div>
+  <script>
+    (function () {
+      var S = document.querySelector('[data-composition-id="s11"]');
+      var B = SOS.BEAT;
+      var tl = gsap.timeline({ paused: true });
+
+      // arrival: pulled back out of the reward (other half of the zoom)
+      tl.fromTo("#s11-stage", { filter: "blur(14px)", opacity: 0 }, { filter: "blur(0px)", opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo("#s11-rig", { scale: 1.5, y: 200, x: 0, rotationY: 0 }, { scale: 0.86, y: -40, duration: 0.9, ease: "expo.out" }, 0);
+      tl.to("#s11-rig", { rotationY: -10, duration: 1.1, ease: "sine.inOut" }, 0.7);
+
+      SOS.titleIn(tl, S, "#s11-l1 .w", 0.08, "blur", { stagger: 0.08 });
+      SOS.titleIn(tl, S, "#s11-l2 .w", 0.34, "blur", { stagger: 0.1 });
+
+      // features burst out of the screen into depth, then orbit with the camera
+      S.querySelectorAll(".s11-pill").forEach(function (p, i) {
+        var x = parseFloat(p.getAttribute("data-x")) - 540;
+        var y = parseFloat(p.getAttribute("data-y")) - 1337;
+        var z = parseFloat(p.getAttribute("data-z"));
+        tl.fromTo(p, { xPercent: -50, yPercent: -50, x: 0, y: 0, z: 0, scale: 0.3, opacity: 0 },
+          { xPercent: -50, yPercent: -50, x: x, y: y, z: z, scale: 1, opacity: 1, duration: 0.85, ease: "expo.out" }, 0.3 + i * 0.035);
+        // gather back into the phone
+        tl.to(p, { x: 0, y: 0, z: 0, scale: 0.3, opacity: 0, duration: 0.36, ease: "power3.in" }, 1.72 + (i % 5) * 0.02);
+      });
+      SOS.glare(tl, S, "#s11-glare", 0.9, 0.9);
+
+      // the phone turns its back to us and its cream back becomes the whole frame
+      SOS.titleOut(tl, S, "#s11-title .w", 1.86);
+      tl.to("#s11-rig", { rotationY: 0, duration: 0.3, ease: "power2.inOut" }, 1.8);
+      tl.to("#s11-flip", { rotationY: 180, duration: 0.42, ease: "power2.inOut" }, 1.95);
+      tl.to(["#s11-cam", "#s11-blogo"], { opacity: 0, duration: 0.2, ease: "power2.in" }, 2.3);
+      tl.to("#s11-rig", { scale: 3.6, y: -120, duration: 0.5, ease: "power3.in" }, 2.3);
+      tl.to("#s11-back", { borderRadius: 8, duration: 0.5, ease: "power3.in" }, 2.3);
+      tl.to("#s11-cream", { opacity: 1, duration: 0.16, ease: "none" }, 2.62);
+
+      window.__timelines["s11"] = tl;
+    })();
+  </script>
+</template>

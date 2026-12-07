@@ -1,0 +1,148 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #s06-title { top: 296px; }
+    #s06-sub { top: 546px; }
+    #s06-card {
+      left: -32px;
+      top: 132px;
+      width: 593px;
+      height: 249px;
+      border-radius: 30px;
+      overflow: hidden;
+    }
+    #s06-card img { width: 100%; height: 100%; display: block; }
+    #s06-btn {
+      left: 53px;
+      top: 682px;
+      width: 395px;
+      height: 60px;
+      border-radius: 30px;
+      background: #e16d54;
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 21px;
+      line-height: 60px;
+      color: #ffffff;
+      white-space: nowrap;
+      text-align: center;
+      padding-left: 22px;
+    }
+    #s06-btn svg {
+      position: absolute;
+      left: 52px;
+      top: 20px;
+      width: 22px;
+      height: 20px;
+    }
+    #s06-btn-glow {
+      position: absolute;
+      inset: -4px;
+      border-radius: 34px;
+      box-shadow: 0 0 0 4px rgba(242, 149, 126, 0.9), 0 0 40px rgba(242, 149, 126, 0.8);
+      opacity: 0;
+    }
+    #s06-tap { left: 250px; top: 712px; }
+    #s06-cup {
+      position: absolute;
+      left: 760px;
+      top: 1320px;
+      width: 226px;
+      height: 226px;
+      border-radius: 50%;
+      background: url("assets/photo/caffe-tazza.png") center / cover no-repeat;
+      box-shadow: 0 40px 70px rgba(0, 0, 0, 0.5), 0 0 0 rgba(255, 200, 150, 0);
+    }
+    .s06-h {
+      left: 236px;
+      top: 700px;
+      width: 26px;
+      height: 24px;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+    <div class="stage" id="s06-stage">
+      <div class="rig" id="s06-rig">
+        <div class="flipper" id="s06-flip">
+          <div class="phone-face">
+            <div class="screen">
+              <img src="assets/screens/caffe-sospeso.jpg" alt="Caffè sospesi" />
+              <div class="glare" id="s06-glare"></div>
+            </div>
+          </div>
+          <div class="phone-back">
+            <div class="cam-bump"><i></i><i></i><i></i></div>
+            <img class="back-logo" src="assets/brand/sospeso-logo.png" alt="" />
+          </div>
+          <div class="ov" id="s06-ov">
+            <div id="s06-btn"><i id="s06-btn-glow"></i><svg viewBox="0 0 28 26"><path d="M14 24 C 6 18, 1.5 13, 1.5 8 C 1.5 4.2, 4.5 1.5, 8 1.5 C 10.6 1.5, 12.6 3, 14 5 C 15.4 3, 17.4 1.5, 20 1.5 C 23.5 1.5, 26.5 4.2, 26.5 8 C 26.5 13, 22 18, 14 24 Z" fill="#ffffff" /></svg>Lascia un caffè sospeso · € 1,10</div>
+            <div id="s06-card"><img src="assets/ui/card-caffe-sospesi.jpg" alt="Caffè sospesi: ci sono 9 caffè che aspettano qualcuno" /></div>
+            <svg class="s06-h" viewBox="0 0 28 26"><path d="M14 24 C 6 18, 1.5 13, 1.5 8 C 1.5 4.2, 4.5 1.5, 8 1.5 C 10.6 1.5, 12.6 3, 14 5 C 15.4 3, 17.4 1.5, 20 1.5 C 23.5 1.5, 26.5 4.2, 26.5 8 C 26.5 13, 22 18, 14 24 Z" fill="#f2957e" /></svg>
+            <svg class="s06-h" viewBox="0 0 28 26"><path d="M14 24 C 6 18, 1.5 13, 1.5 8 C 1.5 4.2, 4.5 1.5, 8 1.5 C 10.6 1.5, 12.6 3, 14 5 C 15.4 3, 17.4 1.5, 20 1.5 C 23.5 1.5, 26.5 4.2, 26.5 8 C 26.5 13, 22 18, 14 24 Z" fill="#f4eee5" /></svg>
+            <svg class="s06-h" viewBox="0 0 28 26"><path d="M14 24 C 6 18, 1.5 13, 1.5 8 C 1.5 4.2, 4.5 1.5, 8 1.5 C 10.6 1.5, 12.6 3, 14 5 C 15.4 3, 17.4 1.5, 20 1.5 C 23.5 1.5, 26.5 4.2, 26.5 8 C 26.5 13, 22 18, 14 24 Z" fill="#8ccdca" /></svg>
+            <svg class="s06-h" viewBox="0 0 28 26"><path d="M14 24 C 6 18, 1.5 13, 1.5 8 C 1.5 4.2, 4.5 1.5, 8 1.5 C 10.6 1.5, 12.6 3, 14 5 C 15.4 3, 17.4 1.5, 20 1.5 C 23.5 1.5, 26.5 4.2, 26.5 8 C 26.5 13, 22 18, 14 24 Z" fill="#f2957e" /></svg>
+            <svg class="s06-h" viewBox="0 0 28 26"><path d="M14 24 C 6 18, 1.5 13, 1.5 8 C 1.5 4.2, 4.5 1.5, 8 1.5 C 10.6 1.5, 12.6 3, 14 5 C 15.4 3, 17.4 1.5, 20 1.5 C 23.5 1.5, 26.5 4.2, 26.5 8 C 26.5 13, 22 18, 14 24 Z" fill="#f4eee5" /></svg>
+            <div class="tap" id="s06-tap"><div class="ring"></div></div>
+          </div>
+        </div>
+        <div id="s06-cup"></div>
+      </div>
+    </div>
+    <h1 class="title" id="s06-title">
+      <span class="line mask" id="s06-l1"><span class="w">Offri</span></span>
+      <span class="line mask coral" id="s06-l2"><span class="w">un</span> <span class="w">caffè.</span></span>
+    </h1>
+    <p class="sub" id="s06-sub"><span class="w">Lo</span> <span class="w">lasci</span> <span class="w">pagato</span> <span class="w">per</span> <span class="w">chi</span> <span class="w">non</span> <span class="w">può.</span><br /><span class="w">Chi</span> <span class="w">ne</span> <span class="w">ha</span> <span class="w">bisogno</span> <span class="w">lo</span> <span class="w">chiede</span> <span class="w">al</span> <span class="w">banco.</span></p>
+  </div>
+  <script>
+    (function () {
+      var S = document.querySelector('[data-composition-id="s06"]');
+      var B = SOS.BEAT;
+      var tl = gsap.timeline({ paused: true });
+
+      // arrival: pushed in from below (continuation of the upward push)
+      tl.fromTo("#s06-rig", { y: 1300, x: 0, scale: 0.86, rotationX: -22, rotationY: 0 },
+        { y: -40, rotationX: 0, duration: 0.8, ease: "expo.out" }, 0);
+      tl.fromTo("#s06-stage", { filter: "blur(10px)" }, { filter: "blur(0px)", duration: 0.4, ease: "power2.out" }, 0);
+      // then a slow push toward the offer
+      tl.to("#s06-rig", { scale: 0.93, y: -10, rotationY: -5, duration: 2.4, ease: "sine.inOut" }, 0.8);
+
+      SOS.titleIn(tl, S, "#s06-l1 .w", 0.05, "mask");
+      SOS.titleIn(tl, S, "#s06-l2 .w", 0.2, "mask", { stagger: 0.09 });
+      SOS.subIn(tl, S, "#s06-sub .w", 2 * B - 0.05);
+
+      // the offer card floats forward
+      tl.fromTo("#s06-card", { z: 0, scale: 1, rotationX: 0, boxShadow: "0 0 0 rgba(0,0,0,0)" },
+        { z: 110, scale: 1.07, rotationX: -5, boxShadow: "0 40px 80px rgba(0,0,0,0.45)", duration: 0.9, ease: "expo.out" }, 0.55);
+      tl.to("#s06-card", { rotationX: 0, duration: 1.2, ease: "sine.inOut" }, 1.45);
+
+      // the espresso rolls in like a coin and settles under the light
+      tl.fromTo("#s06-cup", { x: 560, rotation: 260, z: 120, scale: 0.9 }, { x: 0, rotation: 0, z: 120, scale: 1, duration: 1.0, ease: "expo.out" }, 0.45);
+      tl.to("#s06-cup", { scale: 1.14, boxShadow: "0 50px 90px rgba(0,0,0,0.55), 0 0 60px rgba(255,200,150,0.35)", duration: 0.55, ease: "power2.out" }, 1.45);
+
+      // …and is dropped into "Lascia un caffè sospeso"
+      tl.to("#s06-cup", { x: -330, y: 60, z: 160, scale: 0.28, rotation: -120, duration: 0.5, ease: "power3.in" }, 2.0);
+      tl.to("#s06-cup", { opacity: 0, duration: 0.08, ease: "none" }, 2.46);
+      SOS.tap(tl, S, "#s06-tap", 2.3, "#s06-btn");
+      tl.fromTo("#s06-btn-glow", { opacity: 0, scale: 1 }, { opacity: 1, scale: 1.04, duration: 0.18, ease: "power2.out" }, 2.52);
+      tl.to("#s06-btn-glow", { opacity: 0, scale: 1.18, duration: 0.6, ease: "power2.out" }, 2.72);
+      S.querySelectorAll(".s06-h").forEach(function (h, i) {
+        var dx = -70 + i * 35;
+        tl.fromTo(h, { opacity: 0, x: 0, y: 0, scale: 0.4, z: 30 }, { opacity: 1, x: dx, y: -90 - (i % 2) * 40, scale: 1.1, duration: 0.5, ease: "power3.out" }, 2.55 + i * 0.035);
+        tl.to(h, { opacity: 0, y: "-=36", duration: 0.3, ease: "power2.in" }, 2.95 + i * 0.035);
+      });
+      SOS.glare(tl, S, "#s06-glare", 1.0, 1.2);
+
+      // exit: the phone turns edge-on (the next scene turns it back)
+      SOS.titleOut(tl, S, "#s06-title .w, #s06-sub .w", 3.3);
+      tl.to("#s06-ov", { opacity: 0, duration: 0.2, ease: "power2.in" }, 3.38);
+      tl.to("#s06-flip", { rotationY: 90, duration: 0.45, ease: "power2.in" }, 3.32);
+
+      window.__timelines["s06"] = tl;
+    })();
+  </script>
+</template>

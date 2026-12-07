@@ -1,0 +1,201 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #s10-title { top: 296px; }
+    #s10-sub { top: 546px; }
+    #s10-card {
+      left: -77px;
+      top: -21px;
+      width: 668px;
+      height: 466px;
+      border-radius: 34px;
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+    #s10-card > img { position: absolute; left: 0; top: 0; width: 668px; height: 466px; display: block; }
+    #s10-card > * { position: absolute; }
+    #s10-label {
+      left: 24px;
+      top: 60px;
+      width: 300px;
+      height: 64px;
+      background: #145453;
+      font-family: var(--font-ui);
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    #s10-label .n {
+      position: absolute;
+      left: 6px;
+      top: 0;
+      width: 76px;
+      height: 64px;
+      overflow: hidden;
+    }
+    #s10-label .n div {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 76px;
+    }
+    #s10-label .n span {
+      display: block;
+      height: 64px;
+      line-height: 64px;
+      font-weight: 700;
+      font-size: 62px;
+    }
+    #s10-label .rest {
+      position: absolute;
+      top: 0;
+      line-height: 64px;
+      font-weight: 700;
+      font-size: 62px;
+    }
+    #s10-label .rest small {
+      font-weight: 400;
+      font-size: 36px;
+    }
+    .s10-stamp {
+      width: 84px;
+      height: 84px;
+      margin: -42px 0 0 -42px;
+    }
+    #s10-st9 { left: 460px; top: 278px; }
+    #s10-st10 { left: 584px; top: 278px; }
+    #s10-gift-ring {
+      left: 540px;
+      top: 234px;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px #f2957e, 0 0 36px rgba(242, 149, 126, 0.9);
+      opacity: 0;
+    }
+    #s10-badge {
+      left: 52px;
+      top: 42px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ee8a6f 0%, #e16d54 55%, #c9573f 100%);
+      box-shadow: 0 50px 90px rgba(0, 0, 0, 0.5), inset 0 -10px 30px rgba(0, 0, 0, 0.12);
+      font-family: var(--font-ui);
+      font-weight: 800;
+      font-size: 96px;
+      line-height: 260px;
+      text-align: center;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .s10-cf {
+      left: 180px;
+      top: 170px;
+      width: 16px;
+      height: 26px;
+      border-radius: 3px;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+    <div class="stage" id="s10-stage">
+      <div class="rig" id="s10-rig">
+        <div class="flipper" id="s10-flip">
+          <div class="phone-face">
+            <div class="screen">
+              <img src="assets/screens/tessera.jpg" alt="Tessera fedeltà" />
+              <div class="glare" id="s10-glare"></div>
+            </div>
+          </div>
+          <div class="phone-back">
+            <div class="cam-bump"><i></i><i></i><i></i></div>
+            <img class="back-logo" src="assets/brand/sospeso-logo.png" alt="" />
+          </div>
+          <div class="ov" id="s10-ov">
+            <div id="s10-card">
+              <img src="assets/ui/card-tessera.jpg" alt="Tessera fedeltà: 8 su 10 timbri" />
+              <div id="s10-label">
+                <div class="n"><div id="s10-num"><span>8</span><span>9</span><span>10</span></div></div>
+                <div class="rest" id="s10-rest" style="left: 52px">su 10 <small>timbri</small></div>
+              </div>
+              <div id="s10-gift-ring"></div>
+              <svg class="s10-stamp" id="s10-st9" viewBox="0 0 84 84">
+                <path d="M42 2 L48 6 L55 4 L59 10 L66 10 L68 17 L75 19 L75 26 L81 30 L78 37 L82 42 L78 47 L81 54 L75 58 L75 65 L68 67 L66 74 L59 74 L55 80 L48 78 L42 82 L36 78 L29 80 L25 74 L18 74 L16 67 L9 65 L9 58 L3 54 L6 47 L2 42 L6 37 L3 30 L9 26 L9 19 L16 17 L18 10 L25 10 L29 4 L36 6 Z" fill="#3b7b77" />
+                <path d="M27 38 H51 V48 C51 54, 46 58, 39 58 C32 58, 27 54, 27 48 Z" fill="#ffffff" />
+                <path d="M51 41 C57 41, 57 50, 51 50" stroke="#ffffff" stroke-width="3" fill="none" />
+                <path d="M24 62 H54" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+                <path d="M34 25 C31 29, 37 31, 34 35 M42 25 C39 29, 45 31, 42 35" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round" />
+              </svg>
+            </div>
+            <i class="s10-cf" style="background: #f2957e"></i><i class="s10-cf" style="background: #8ccdca"></i><i class="s10-cf" style="background: #f4eee5"></i><i class="s10-cf" style="background: #e16d54"></i>
+            <i class="s10-cf" style="background: #8ccdca"></i><i class="s10-cf" style="background: #f4eee5"></i><i class="s10-cf" style="background: #f2957e"></i><i class="s10-cf" style="background: #8ccdca"></i>
+            <i class="s10-cf" style="background: #f4eee5"></i><i class="s10-cf" style="background: #e16d54"></i><i class="s10-cf" style="background: #8ccdca"></i><i class="s10-cf" style="background: #f2957e"></i>
+            <i class="s10-cf" style="background: #f4eee5"></i><i class="s10-cf" style="background: #8ccdca"></i><i class="s10-cf" style="background: #f2957e"></i><i class="s10-cf" style="background: #e16d54"></i>
+            <i class="s10-cf" style="background: #8ccdca"></i><i class="s10-cf" style="background: #f4eee5"></i><i class="s10-cf" style="background: #f2957e"></i><i class="s10-cf" style="background: #8ccdca"></i>
+            <div id="s10-badge">-10%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h1 class="title" id="s10-title">
+      <span class="line" id="s10-l1"><span class="w">Ogni</span> <span class="w">caffè,</span></span>
+      <span class="line coral" id="s10-l2"><span class="w">un</span> <span class="w">timbro.</span></span>
+    </h1>
+    <p class="sub" id="s10-sub"><span class="w">Anche</span> <span class="w">il</span> <span class="w">sospeso.</span><br /><span class="w">Con</span> <span class="w">10</span> <span class="w">timbri,</span> <span class="w">-10%.</span></p>
+  </div>
+  <script>
+    (function () {
+      var S = document.querySelector('[data-composition-id="s10"]');
+      var B = SOS.BEAT;
+      var tl = gsap.timeline({ paused: true });
+
+      // landing the flip (continuing the same direction)
+      tl.set("#s10-rig", { scale: 0.86, y: -40, x: 0, rotationY: 0 }, 0);
+      tl.fromTo("#s10-flip", { rotationY: 180 }, { rotationY: 0, duration: 0.95, ease: "expo.out" }, 0);
+      tl.to("#s10-rig", { scale: 0.92, y: 0, rotationY: 4, duration: 2.4, ease: "sine.inOut" }, 0.8);
+
+      SOS.titleIn(tl, S, "#s10-l1 .w", 0.05, "mask", { stagger: 0.09 });
+      SOS.titleIn(tl, S, "#s10-l2 .w", 0.25, "punch", { stagger: 0.09 });
+      SOS.subIn(tl, S, "#s10-sub .w", 2 * B);
+
+      // the loyalty card comes forward
+      tl.fromTo("#s10-card", { z: 0, scale: 1, rotationX: 0, boxShadow: "0 0 0 rgba(0,0,0,0)" },
+        { z: 100, scale: 1.04, rotationX: -6, boxShadow: "0 44px 90px rgba(0,0,0,0.5)", duration: 0.9, ease: "expo.out" }, 0.5);
+      tl.to("#s10-card", { rotationX: 0, duration: 1.0, ease: "sine.inOut" }, 1.4);
+
+      // stamp 9 slams onto the card, the counter rolls 8 → 9
+      tl.fromTo("#s10-st9", { opacity: 0, scale: 2.4, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "power4.in" }, 1.15);
+      tl.fromTo("#s10-card", { x: 0 }, { x: 6, duration: 0.05, ease: "none", yoyo: true, repeat: 3 }, 1.45);
+      tl.to("#s10-num", { y: -64, duration: 0.35, ease: "power3.out" }, 1.48);
+      // stamp 10 unlocks the reward on the gift slot, counter 9 → 10
+      tl.fromTo("#s10-gift-ring", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1.1, duration: 0.3, ease: "power3.out" }, 1.9);
+      tl.to("#s10-gift-ring", { opacity: 0, scale: 1.5, duration: 0.45, ease: "power2.out" }, 2.2);
+      tl.to("#s10-num", { y: -128, duration: 0.35, ease: "power3.out" }, 1.95);
+      tl.to("#s10-rest", { x: 30, duration: 0.35, ease: "power3.out" }, 1.95);
+
+      // −10%: the reward pops with a burst of confetti
+      tl.fromTo("#s10-badge", { opacity: 0, scale: 0, rotation: -40, z: 140 }, { opacity: 1, scale: 1, rotation: -8, z: 220, duration: 0.55, ease: "back.out(1.8)" }, 2.3);
+      S.querySelectorAll(".s10-cf").forEach(function (c, i) {
+        var ang = (i * 137.5) % 360;
+        var r = 210 + (i % 5) * 46;
+        var x = Math.cos(ang * Math.PI / 180) * r;
+        var y = Math.sin(ang * Math.PI / 180) * r * 0.8;
+        tl.fromTo(c, { opacity: 0, x: 0, y: 0, z: 200, rotation: 0, scale: 0.6 },
+          { opacity: 1, x: x, y: y - 60, z: 240, rotation: (i % 2 ? 1 : -1) * (180 + i * 20), scale: 1, duration: 0.6, ease: "power3.out" }, 2.36 + (i % 4) * 0.015);
+        tl.to(c, { y: y + 140, opacity: 0, rotation: "+=120", duration: 0.55, ease: "power2.in" }, 2.96 + (i % 4) * 0.015);
+      });
+      SOS.glare(tl, S, "#s10-glare", 0.9, 1.2);
+
+      // exit: the camera zooms through the reward
+      SOS.titleOut(tl, S, "#s10-title .w, #s10-sub .w", 3.28);
+      tl.to("#s10-rig", { scale: 2.5, y: 420, rotationY: 0, duration: 0.46, ease: "power3.in" }, 3.3);
+      tl.to("#s10-stage", { filter: "blur(16px)", opacity: 0, duration: 0.42, ease: "power3.in" }, 3.34);
+
+      window.__timelines["s10"] = tl;
+    })();
+  </script>
+</template>

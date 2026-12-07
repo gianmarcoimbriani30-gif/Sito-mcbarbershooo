@@ -1,0 +1,226 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #s08-title { top: 296px; }
+    #s08-sub { top: 546px; }
+    #s08-tag {
+      left: 110px;
+      top: 182px;
+      width: 280px;
+      height: 112px;
+      border-radius: 30px;
+      background: #ffffff;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+      font-family: var(--font-ui);
+      font-weight: 800;
+      font-size: 88px;
+      color: #1f221c;
+      overflow: hidden;
+    }
+    .s08-reel {
+      position: absolute;
+      top: 0;
+      width: 74px;
+      text-align: center;
+    }
+    .s08-reel div { height: 112px; line-height: 112px; }
+    #s08-status {
+      left: 60px;
+      top: 392px;
+      width: 380px;
+      height: 300px;
+      border-radius: 32px;
+      background: #ffffff;
+      box-shadow: 0 34px 70px rgba(0, 0, 0, 0.4);
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 31px;
+      color: #23261f;
+    }
+    .s08-st {
+      position: absolute;
+      left: 30px;
+      height: 50px;
+      line-height: 50px;
+      padding-left: 70px;
+      white-space: nowrap;
+    }
+    .s08-st .c {
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 4px solid #d9d3ca;
+    }
+    .s08-st .f {
+      position: absolute;
+      left: -4px;
+      top: -4px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--teal-app);
+      opacity: 0;
+    }
+    .s08-st svg { position: absolute; left: 8px; top: 9px; width: 22px; height: 22px; opacity: 0; }
+    .s08-st.off { color: #9b9890; }
+    .s08-ln {
+      position: absolute;
+      left: 51px;
+      width: 5px;
+      height: 22px;
+      background: var(--teal-app);
+      transform-origin: 50% 0;
+    }
+    #s08-notif {
+      left: -60px;
+      top: -88px;
+      width: 620px;
+      height: 156px;
+      border-radius: 34px;
+      background: rgba(246, 246, 244, 0.97);
+      box-shadow: 0 34px 70px rgba(0, 0, 0, 0.42);
+      font-family: var(--font-ui);
+      color: #23261f;
+    }
+    #s08-notif .ic {
+      position: absolute;
+      left: 28px;
+      top: 38px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #e3eceb;
+    }
+    #s08-notif .ic svg { position: absolute; left: 24px; top: 22px; width: 32px; height: 36px; }
+    #s08-notif b {
+      position: absolute;
+      left: 128px;
+      top: 30px;
+      font-weight: 700;
+      font-size: 31px;
+    }
+    #s08-notif span {
+      position: absolute;
+      left: 128px;
+      top: 74px;
+      width: 450px;
+      font-weight: 400;
+      font-size: 24px;
+      line-height: 1.3;
+      color: #5c605a;
+    }
+    #s08-notif i.dot {
+      position: absolute;
+      right: 26px;
+      top: 24px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--teal-app);
+    }
+    #s08-pronto {
+      left: 51px;
+      top: 286px;
+      width: 125px;
+      height: 44px;
+      border-radius: 22px;
+      box-shadow: 0 0 0 3px rgba(84, 190, 120, 0.9), 0 0 30px rgba(84, 190, 120, 0.6);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
+    <div class="stage" id="s08-stage">
+      <div class="rig" id="s08-rig">
+        <div class="flipper" id="s08-flip">
+          <div class="phone-face">
+            <div class="screen">
+              <img src="assets/screens/ordine.jpg" alt="Il tuo ordine #X7, pronto" />
+              <div class="glare" id="s08-glare"></div>
+            </div>
+          </div>
+          <div class="phone-back">
+            <div class="cam-bump"><i></i><i></i><i></i></div>
+            <img class="back-logo" src="assets/brand/sospeso-logo.png" alt="" />
+          </div>
+          <div class="ov" id="s08-ov">
+            <div id="s08-pronto"></div>
+            <div id="s08-status">
+              <div class="s08-st" id="s08-st1" style="top: 30px"><i class="c"><i class="f"></i></i><svg viewBox="0 0 22 22"><path d="M4 11.5 L9 16 L18 6" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>Ricevuto</div>
+              <i class="s08-ln" id="s08-ln1" style="top: 80px"></i>
+              <div class="s08-st" id="s08-st2" style="top: 96px"><i class="c"><i class="f"></i></i><svg viewBox="0 0 22 22"><path d="M4 11.5 L9 16 L18 6" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>In preparazione</div>
+              <i class="s08-ln" id="s08-ln2" style="top: 146px"></i>
+              <div class="s08-st" id="s08-st3" style="top: 162px"><i class="c"><i class="f"></i></i><svg viewBox="0 0 22 22"><path d="M4 11.5 L9 16 L18 6" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>Pronto</div>
+              <div class="s08-st off" id="s08-st4" style="top: 228px"><i class="c"></i>Completato</div>
+            </div>
+            <div id="s08-tag">
+              <div class="s08-reel" style="left: 30px"><div>#</div></div>
+              <div class="s08-reel" id="s08-rx" style="left: 98px"><div>K</div><div>B</div><div>R</div><div>M</div><div>F</div><div>X</div></div>
+              <div class="s08-reel" id="s08-r7" style="left: 166px"><div>2</div><div>9</div><div>4</div><div>1</div><div>5</div><div>7</div></div>
+            </div>
+            <div id="s08-notif">
+              <i class="ic"><svg viewBox="0 0 32 36"><path d="M5 3 H27 V33 L22.5 30 L18.5 33 L14 30 L9.5 33 L5 30 Z" fill="none" stroke="#1b5f5b" stroke-width="2.6" stroke-linejoin="round" /><path d="M10 12 H22 M10 18 H22" stroke="#1b5f5b" stroke-width="2.6" stroke-linecap="round" /></svg></i>
+              <b>Il tuo ordine #X7 è pronto!</b>
+              <span>Passa al bancone e di' il tuo codice di ritiro.</span>
+              <i class="dot"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h1 class="title" id="s08-title">
+      <span class="line" id="s08-l1"><span class="w">Segui</span></span>
+      <span class="line coral" id="s08-l2"><span class="w">l'ordine.</span></span>
+    </h1>
+    <p class="sub" id="s08-sub"><span class="w">Ricevuto,</span> <span class="w">in</span> <span class="w">preparazione,</span> <span class="w">pronto:</span><br /><span class="w">lo</span> <span class="w">vedi</span> <span class="w">nell'app.</span></p>
+  </div>
+  <script>
+    (function () {
+      var S = document.querySelector('[data-composition-id="s08"]');
+      var B = SOS.BEAT;
+      var tl = gsap.timeline({ paused: true });
+
+      // continuity with the push from the cart: same pose, the camera keeps orbiting
+      tl.fromTo("#s08-rig", { scale: 0.9, y: -40, x: 0, rotationY: 5 }, { scale: 0.93, rotationY: -5, duration: 3.2, ease: "sine.inOut" }, 0);
+
+      SOS.titleIn(tl, S, "#s08-l1 .w", 0.05, "drop");
+      SOS.titleIn(tl, S, "#s08-l2 .w", 0.22, "drop");
+      SOS.subIn(tl, S, "#s08-sub .w", 2 * B - 0.1);
+
+      // the order number lifts out and resolves like a split-flap
+      tl.fromTo("#s08-tag", { opacity: 0, z: 0, scale: 0.6, y: 40 }, { opacity: 1, z: 170, scale: 1, y: -250, duration: 0.75, ease: "expo.out" }, 0.25);
+      tl.fromTo("#s08-rx", { y: 0, filter: "blur(3px)" }, { y: -560, filter: "blur(0px)", duration: 0.75, ease: "power3.out" }, 0.3);
+      tl.fromTo("#s08-r7", { y: 0, filter: "blur(3px)" }, { y: -560, filter: "blur(0px)", duration: 0.9, ease: "power3.out" }, 0.34);
+
+      // the status steps tick in order
+      tl.fromTo("#s08-status", { opacity: 0, z: 0, x: -40, rotationY: 18 }, { opacity: 1, z: 120, x: 0, rotationY: 0, duration: 0.7, ease: "expo.out" }, 0.75);
+      tl.set(["#s08-ln1", "#s08-ln2"], { scaleY: 0 }, 0);
+      [1, 2, 3].forEach(function (n, i) {
+        var t = 1.1 + i * 0.34;
+        tl.to("#s08-st" + n + " .f", { opacity: 1, duration: 0.12, ease: "none" }, t);
+        tl.to("#s08-st" + n + " svg", { opacity: 1, duration: 0.1, ease: "none" }, t + 0.06);
+        tl.fromTo("#s08-st" + n + " .c", { scale: 1 }, { scale: 1.25, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1 }, t);
+        if (n < 3) tl.to("#s08-ln" + n, { scaleY: 1, duration: 0.25, ease: "power2.inOut" }, t + 0.12);
+      });
+      tl.fromTo("#s08-pronto", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 1.85);
+      tl.to("#s08-pronto", { opacity: 0, duration: 0.5, ease: "power2.in" }, 2.4);
+
+      // the push notification drops in: ready
+      tl.to("#s08-tag", { opacity: 0, y: -320, z: 220, duration: 0.35, ease: "power2.in" }, 2.05);
+      tl.fromTo("#s08-notif", { opacity: 0, y: -140, z: 140, scale: 0.94 }, { opacity: 1, y: 0, z: 200, scale: 1, duration: 0.65, ease: "expo.out" }, 2.2);
+      SOS.glare(tl, S, "#s08-glare", 0.6, 1.2);
+
+      // exit: everything settles back into the app, the screen stays clean for the code
+      tl.to("#s08-notif", { opacity: 0, y: -60, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 3.3);
+      tl.to("#s08-status", { opacity: 0, z: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 3.34);
+      SOS.titleOut(tl, S, "#s08-title .w, #s08-sub .w", 3.36);
+
+      window.__timelines["s08"] = tl;
+    })();
+  </script>
+</template>
